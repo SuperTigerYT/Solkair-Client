@@ -1,0 +1,123 @@
+{
+  "name": "@solkair/launcher-desktop",
+  "version": "0.1.1",
+  "private": true,
+  "description": "Solkair Minecraft launcher desktop application",
+  "author": "Solkair",
+  "main": "dist-electron/main.js",
+  "scripts": {
+    "predev": "npm run build:electron",
+    "dev": "concurrently -k \"vite --host 127.0.0.1\" \"wait-on http://localhost:5173 && electron .\"",
+    "build:electron": "tsc -p tsconfig.electron.json",
+    "build": "npm run build:electron && npm run typecheck && vite build",
+    "build:mod": "..\\minecraft-client-mod\\gradlew.bat -p ..\\minecraft-client-mod build && node scripts\\copy-client-mod.cjs",
+    "build:mod:multiversion": "npm run build --prefix ..\\launcher-core && ..\\minecraft-client-mod-multiversion\\gradlew.bat -p ..\\minecraft-client-mod-multiversion build && node scripts\\prepare-versioned-mods.cjs",
+    "dist:win": "electron-builder --win nsis",
+    "release:prepare": "node scripts\\prepare-release-assets.cjs",
+    "typecheck": "tsc -p tsconfig.electron.json --noEmit && tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@solkair/launcher-core": "0.1.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "electron-updater": "^6.8.11",
+    "lucide-react": "^0.468.0",
+    "qrcode.react": "^4.2.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "socket.io-client": "^4.8.4"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.4",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "concurrently": "^9.1.2",
+    "electron": "34.5.8",
+    "electron-builder": "^26.18.0",
+    "postcss": "^8.5.3",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.7.3",
+    "vite": "^6.1.0",
+    "wait-on": "^8.0.2"
+  },
+  "build": {
+    "appId": "com.solkair.launcher",
+    "productName": "Solkair Launcher",
+    "directories": {
+      "output": "../../release"
+    },
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*",
+      "package.json"
+    ],
+    "extraFiles": [
+      {
+        "from": "../../branding",
+        "to": "branding",
+        "filter": [
+          "**/*"
+        ]
+      },
+      {
+        "from": "../../PRIVACY_POLICY.md",
+        "to": "PRIVACY_POLICY.md"
+      },
+      {
+        "from": "../../TERMS_OF_SERVICE.md",
+        "to": "TERMS_OF_SERVICE.md"
+      },
+      {
+        "from": "../../privacy.html",
+        "to": "privacy.html"
+      },
+      {
+        "from": "../../terms.html",
+        "to": "terms.html"
+      },
+      {
+        "from": "../../docs",
+        "to": "docs",
+        "filter": [
+          "**/*"
+        ]
+      },
+      {
+        "from": "../../SPOTIFY_INTEGRATION_REFACTOR.md",
+        "to": "SPOTIFY_INTEGRATION_REFACTOR.md"
+      }
+    ],
+    "extraResources": [
+      {
+        "from": "resources/client/solkair-client-1.0.jar",
+        "to": "client/solkair-client-1.0.jar"
+      },
+      {
+        "from": "resources/client/versions",
+        "to": "client/versions"
+      }
+    ],
+    "win": {
+      "icon": "../../branding/icons/app.ico",
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "include": "installer.nsh",
+      "displayLanguageSelector": true,
+      "installerLanguages": [
+        "en_US",
+        "es_ES",
+        "ja_JP",
+        "zh_CN",
+        "fr_FR",
+        "nl_NL"
+      ],
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Solkair Launcher"
+    }
+  }
+}

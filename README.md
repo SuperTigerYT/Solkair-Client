@@ -242,24 +242,22 @@ and enable the device-code flow; no client secret is used.
 ### Launcher updates
 
 Updates use stable GitHub Releases and require an explicitly configured release repository.
-Build a release with a higher desktop package version and the chosen repository (replace both
-placeholders; do not use this sample feed in a real installer):
+For the official `solkair/launcher` release, increment the desktop package version and follow
+[the Windows release guide](./docs/RELEASING.md):
 
 ```powershell
 npm run build:mod
 npm run build:mod:multiversion
 npm run build
-npm run dist:win --workspace packages\launcher-desktop -- --config.publish.provider=github --config.publish.owner=YOUR_OWNER --config.publish.repo=YOUR_REPOSITORY --publish never
+npm run dist:win --workspace packages\launcher-desktop -- --config.publish.provider=github --config.publish.owner=solkair --config.publish.repo=launcher --publish never
+npm run release:prepare --workspace @solkair/launcher-desktop
 ```
 
 The resulting installer embeds that repository and checks it on startup. A user must choose
 to download, then choose to restart and install; Settings also offers a manual check.
-Upload the installer, its `.blockmap`, and `latest.yml` to the stable GitHub Release. The
-asset names must exactly match `latest.yml` and the blockmap URL (electron-builder's GitHub
-metadata replaces spaces in filenames with hyphens, so rename the installer and blockmap
-accordingly when uploading manually). Never publish the placeholder configuration. Installers
-without an embedded feed show updates as unconfigured. Old installers without this updater
-must be upgraded once manually.
+Upload the staged installer, its `.blockmap`, `latest.yml`, and `SHA256SUMS.txt` to the stable
+GitHub Release. Installers without an embedded feed show updates as unconfigured. Old
+installers without this updater must be upgraded once manually.
 
 Current Windows builds are unsigned. HTTPS and update checksums detect corrupted downloads but
 do not replace code signing; sign releases and verify the installed upgrade before distributing.

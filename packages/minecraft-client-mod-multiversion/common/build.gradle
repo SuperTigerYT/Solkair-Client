@@ -1,0 +1,35 @@
+plugins {
+    id 'java-library'
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'org.json:json:20240303'
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 21
+}
+
+tasks.test {
+    enabled = false
+}
+
+['net.solkair.client.state.AlertQueueTest',
+ 'net.solkair.client.bridge.LauncherBridgeClientTest',
+ 'net.solkair.client.config.SolkairHudConfigTest'].eachWithIndex { testClass, index ->
+    def testTask = tasks.register("verifyCommon${index}", JavaExec) {
+        dependsOn tasks.testClasses
+        classpath = sourceSets.test.runtimeClasspath
+        mainClass = testClass
+    }
+    tasks.check { dependsOn testTask }
+}

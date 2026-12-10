@@ -1,0 +1,11 @@
+{
+  "category.solkair_client": "Solkair Client",
+  "solkair_client.title.settings": "Solkair Client Settings",
+  "key.solkair_client.menu": "Open Solkair Settings",
+  "key.solkair_client.hud_editor": "Open HUD Layout Editor",
+  "key.solkair_client.proximity_chat": "Open Proximity Chat",
+  "key.solkair_client.spotify_controls": "Open Spotify Controls",
+  "key.solkair_client.toggle_sprint": "Toggle Sprint",
+  "key.solkair_client.fullbright": "Toggle Fullbright",
+  "key.solkair_client.zoom": "Toggle Zoom"
+}

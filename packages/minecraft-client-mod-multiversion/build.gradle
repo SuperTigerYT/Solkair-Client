@@ -1,0 +1,31 @@
+plugins {
+    id 'base'
+}
+
+group = 'net.solkair'
+version = '1.0.0'
+
+def targets = ['1.21.11', '26.1', '26.2', '26.3', '26.4']
+subprojects {
+    if (path.startsWith(':versions:')) {
+        tasks.withType(Jar).configureEach {
+            from rootProject.file('LICENSE')
+        }
+    }
+}
+def collectJars = tasks.register('collectVersionedJars', Copy) {
+    into layout.projectDirectory.dir('dist')
+    targets.each { mcVersion ->
+        def artifactTask = mcVersion == '1.21.11' ? 'remapJar' : 'jar'
+        dependsOn ":versions:${mcVersion}:${artifactTask}"
+        from(project(":versions:${mcVersion}").layout.buildDirectory.dir('libs')) {
+            include "solkairclient-${mcVersion}-${project.version}.jar"
+            rename { "solkairclient-${mcVersion}.jar" }
+        }
+    }
+}
+
+tasks.named('build') {
+    dependsOn ':common:check', collectJars
+    targets.each { dependsOn ":versions:${it}:build" }
+}

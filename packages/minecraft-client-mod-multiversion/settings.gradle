@@ -1,0 +1,10 @@
+pluginManagement {
+    repositories {
+        maven { url = 'https://maven.fabricmc.net/' }
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+
+rootProject.name = 'SolkairClientMod'
+include('common', 'versions:1.21.11', 'versions:26.1', 'versions:26.2', 'versions:26.3', 'versions:26.4')

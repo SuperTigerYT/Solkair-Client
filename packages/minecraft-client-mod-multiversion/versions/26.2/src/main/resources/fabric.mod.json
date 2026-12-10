@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "solkairclient",
+  "version": "${version}",
+  "name": "Solkair Client Mod",
+  "description": "In-game friend alerts and Solkair Launcher sync.",
+  "authors": ["Wick"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": { "client": ["net.solkair.client.fabric.SolkairModClient"] },
+  "depends": { "fabricloader": ">=0.20.1", "minecraft": "26.2", "java": ">=25", "fabric-api": "*" }
+}

@@ -1,0 +1,35 @@
+{
+  "identity": {
+    "launcherName": "Solkair Launcher",
+    "clientName": "Solkair Client",
+    "version": "1.4.2",
+    "appId": "com.solkair.launcher"
+  },
+  "auth": {
+    "microsoftClientId": "a38cd1b7-951c-4f76-845f-be1f694c9cef",
+    "tenant": "consumers"
+  },
+  "assets": {
+    "appIcon": "./icons/app.ico",
+    "clientLogo": "./icons/solkair-logo.png",
+    "homeBackground": "./backgrounds/obsidian-landscape.webp",
+    "splashImage": "./backgrounds/splash.png"
+  },
+  "theme": {
+    "colors": {
+      "bgPrimary": "#0d0f12",
+      "bgSecondary": "#151921",
+      "bgElevated": "#1e2430",
+      "accentPrimary": "#10b981",
+      "accentHover": "#059669",
+      "textPrimary": "#f3f4f6",
+      "textMuted": "#9ca3af",
+      "border": "#2a3140"
+    },
+    "fontFamily": "'Inter', 'Segoe UI', sans-serif"
+  },
+  "feeds": {
+    "announcementsUrl": "https://cdn.example.com/solkair/news.json",
+    "clientManifestUrl": "https://cdn.example.com/solkair/client-manifest.json"
+  }
+}

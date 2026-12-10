@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "solkair_client",
+  "version": "${version}",
+  "name": "Solkair Client",
+  "description": "Client-side quality-of-life features for Solkair.",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.solkair.client.SolkairClientMod"
+    ]
+  },
+  "mixins": [
+    "solkair_client.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.4",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
